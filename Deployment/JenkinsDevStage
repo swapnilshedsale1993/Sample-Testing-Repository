@@ -1,9 +1,6 @@
 pipeline {
     agent any 
-    tools {
-        nodejs 'Node 22'  // Reference the Node.js version configured in Jenkins Global Tool Configuration
-    }
-    parameters {
+       parameters {
         choice(
             name: 'Environment',
             choices: ['dev', 'stage'],
@@ -18,8 +15,6 @@ pipeline {
     stages {
         stage('Install Angular CLI and Dependencies') {
             steps {
-                // Clean up the workspace before proceeding
-                    cleanWs()
                 sh 'npm install -g @angular/cli'
                 sh 'npm install'
             }
