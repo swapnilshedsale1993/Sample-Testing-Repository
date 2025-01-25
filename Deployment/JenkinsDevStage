@@ -9,32 +9,52 @@ pipeline {
             choices: ['dev', 'stage'],
             description: 'Select the environment to deploy (dev for develop, stage for master branch)'
         )
+        string(
+            name: 'Branch', 
+            defaultValue: '',
+            description: 'Any specific Git branch to deploy?\nDefault branches: DEV (develop), STAGE (master)'
+        )
     }
     stages {
         stage('Checkout SCM') {
             steps {
                 script {
-                    echo "Selected deployment environment: ${params.Environment}"
+                    def branchToDeploy
+                    if (params.Environment == 'dev') {
+                        branchToDeploy = params.Branch ?: 'develop'
+                    } else if (params.Environment == 'stage') {
+                        branchToDeploy = params.Branch ?: 'master'
+                    }
+                    
+                  }
                 }
             }
         }
         stage('Install Angular CLI and Dependencies') {
             steps {
                 sh 'npm install -g @angular/cli'
-                 sh 'npm install'
+                sh 'npm install'
             }
         }
-        
-        stage('Build') { 
+        stage('Deploy Dev') { 
+            when {
+                expression { params.Environment == 'dev' }
+            }
             steps {
                 script {
-                    if (params.Environment == 'dev') {
-                        echo 'Building for development environment...'
-                        sh 'ng build'
-                    } else if (params.Environment == 'stage') {
-                        echo 'Building for staging (production) environment...'
-                        sh 'ng build --configuration=production'
-                    }
+                    echo 'Building for development environment...'
+                    sh 'ng build'
+                }
+            }
+        }
+        stage ('Deploy Stage') {
+            when {
+                expression { params.Environment == 'stage' }
+            }
+            steps {
+                script {
+                    echo 'Building for staging (production) environment...'
+                    sh 'ng build --configuration=production'
                 }
             }
         }
