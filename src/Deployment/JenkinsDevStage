@@ -1,0 +1,56 @@
+pipeline {
+    agent any 
+    tools {
+        nodejs 'Node 22'  // Reference the Node.js version configured in Jenkins Global Tool Configuration
+    }
+    parameters {
+        choice(
+            name: 'Environment',
+            choices: ['dev', 'stage'],
+            description: 'Select the environment to deploy (dev for develop, stage for master branch)'
+        )
+    }
+    stages {
+        stage('Setup Environment') {
+            steps {
+                script {
+                    echo "Selected deployment environment: ${params.Environment}"
+                }
+            }
+        }
+        stage('Install Angular CLI and Dependencies') {
+            steps {
+                sh 'npm install -g @angular/cli'
+                 sh 'npm install'
+            }
+        }
+        
+        stage('Build') { 
+            steps {
+                script {
+                    if (params.Environment == 'dev') {
+                        echo 'Building for development environment...'
+                        sh 'ng build'
+                    } else if (params.Environment == 'stage') {
+                        echo 'Building for staging (production) environment...'
+                        sh 'ng build --configuration=production'
+                    }
+                }
+            }
+        }
+        stage('Serve Application') { 
+            steps {
+                script {
+                    if (params.Environment == 'dev') {
+                        echo 'Starting Angular development server on localhost:4200...'
+                        sh 'ng serve --host 0.0.0.0 --port 4200 &'
+                    } else if (params.Environment == 'stage') {
+                        echo 'Serving production build on localhost (example deployment step)...'
+                        // Replace the below line with your actual deployment script for production
+                        sh 'echo "Production build deployed to server"'
+                    }
+                }
+            }
+        }
+    }
+}
