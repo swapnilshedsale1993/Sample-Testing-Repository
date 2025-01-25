@@ -1,0 +1,140 @@
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+
+Initial chunk files   | Names         |  Raw size
+main.js               | main          |   2.90 MB | 
+polyfills.js          | polyfills     | 348.60 kB | 
+styles.css, styles.js | styles        | 232.60 kB | 
+runtime.js            | runtime       |   6.68 kB | 
+
+                      | Initial total |   3.49 MB
+
+Build at: 2025-01-24T18:39:10.664Z - Hash: 1c6de42f502d6b5f - Time: 3094ms
+
+Warning: /home/suyog/code/Sample-Testing-Repository/server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+Warning: /home/suyog/code/Sample-Testing-Repository/src/app/app.config.server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+Warning: /home/suyog/code/Sample-Testing-Repository/src/main.server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+
+
+** Angular Live Development Server is listening on localhost:4200, open your browser on http://localhost:4200/ **
+
+
+✔ Compiled successfully.
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+
+Initial chunk files   | Names         |  Raw size
+main.js               | main          |   2.90 MB | 
+polyfills.js          | polyfills     | 348.60 kB | 
+styles.css, styles.js | styles        | 232.60 kB | 
+runtime.js            | runtime       |   6.68 kB | 
+
+                      | Initial total |   3.49 MB
+
+Build at: 2025-01-24T18:59:31.474Z - Hash: 1c6de42f502d6b5f - Time: 3047ms
+
+Warning: /home/suyog/code/Sample-Testing-Repository/server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+Warning: /home/suyog/code/Sample-Testing-Repository/src/app/app.config.server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+Warning: /home/suyog/code/Sample-Testing-Repository/src/main.server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+
+
+** Angular Live Development Server is listening on localhost:4200, open your browser on http://localhost:4200/ **
+
+
+✔ Compiled successfully.
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+
+Initial chunk files   | Names         |  Raw size
+main.js               | main          |   2.90 MB | 
+polyfills.js          | polyfills     | 348.60 kB | 
+styles.css, styles.js | styles        | 232.60 kB | 
+runtime.js            | runtime       |   6.68 kB | 
+
+                      | Initial total |   3.49 MB
+
+Build at: 2025-01-24T19:00:32.790Z - Hash: 1c6de42f502d6b5f - Time: 3220ms
+
+Warning: /home/suyog/code/Sample-Testing-Repository/server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+Warning: /home/suyog/code/Sample-Testing-Repository/src/app/app.config.server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+Warning: /home/suyog/code/Sample-Testing-Repository/src/main.server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+
+
+** Angular Live Development Server is listening on localhost:4200, open your browser on http://localhost:4200/ **
+
+
+✔ Compiled successfully.
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+
+Initial chunk files   | Names         |  Raw size
+main.js               | main          |   2.90 MB | 
+polyfills.js          | polyfills     | 348.60 kB | 
+styles.css, styles.js | styles        | 232.60 kB | 
+runtime.js            | runtime       |   6.68 kB | 
+
+                      | Initial total |   3.49 MB
+
+Build at: 2025-01-24T19:01:15.917Z - Hash: 1c6de42f502d6b5f - Time: 3017ms
+
+Warning: /home/suyog/code/Sample-Testing-Repository/server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+Warning: /home/suyog/code/Sample-Testing-Repository/src/app/app.config.server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+Warning: /home/suyog/code/Sample-Testing-Repository/src/main.server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+
+
+** Angular Live Development Server is listening on localhost:4200, open your browser on http://localhost:4200/ **
+
+
+✔ Compiled successfully.
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+
+Initial chunk files   | Names         |  Raw size
+main.js               | main          |   2.90 MB | 
+polyfills.js          | polyfills     | 348.60 kB | 
+styles.css, styles.js | styles        | 232.60 kB | 
+runtime.js            | runtime       |   6.68 kB | 
+
+                      | Initial total |   3.49 MB
+
+Build at: 2025-01-24T19:03:45.503Z - Hash: 1c6de42f502d6b5f - Time: 3320ms
+
+Warning: /home/suyog/code/Sample-Testing-Repository/server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+Warning: /home/suyog/code/Sample-Testing-Repository/src/app/app.config.server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+Warning: /home/suyog/code/Sample-Testing-Repository/src/main.server.ts is part of the TypeScript compilation but it's unused.
+Add only entry points to the 'files' or 'include' properties in your tsconfig.
+
+
+
+** Angular Live Development Server is listening on localhost:4200, open your browser on http://localhost:4200/ **
+
+
+✔ Compiled successfully.
