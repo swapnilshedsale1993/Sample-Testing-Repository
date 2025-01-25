@@ -43,7 +43,7 @@ pipeline {
                 script {
                     if (params.Environment == 'dev') {
                         echo 'Starting Angular development server on localhost:4200...'
-                        sh 'ng serve --host 0.0.0.0 --port 4200 &'
+                        sh 'ng serve --host 0.0.0.0 --port 4200'
                     } else if (params.Environment == 'stage') {
                         echo 'Serving production build on localhost (example deployment step)...'
                         // Replace the below line with your actual deployment script for production
