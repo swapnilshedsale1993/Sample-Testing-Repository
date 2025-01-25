@@ -11,7 +11,7 @@ pipeline {
         )
     }
     stages {
-        stage('Setup Environment') {
+        stage('Checkout SCM') {
             steps {
                 script {
                     echo "Selected deployment environment: ${params.Environment}"
