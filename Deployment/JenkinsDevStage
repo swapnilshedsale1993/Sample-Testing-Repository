@@ -1,8 +1,5 @@
 pipeline {
     agent any 
-    tools {
-        nodejs 'Node 22'  // Reference the Node.js version configured in Jenkins Global Tool Configuration
-    }
     parameters {
         choice(
             name: 'Environment',
@@ -16,19 +13,18 @@ pipeline {
         )
     }
     stages {
-        stage('Checkout SCM') {
+        stage('Build Dev') {
             steps {
                 script {
                     def branchToDeploy
                     if (params.Environment == 'dev') {
+                        // For dev environment, default to 'develop' if Branch is blank
                         branchToDeploy = params.Branch ?: 'develop'
-                    } else if (params.Environment == 'stage') {
-                        branchToDeploy = params.Branch ?: 'master'
+                        echo "Deploying branch: ${branchToDeploy}"
                     }
-                    
-                  }
                 }
             }
+        }
         
         stage('Install Angular CLI and Dependencies') {
             steps {
@@ -36,42 +32,46 @@ pipeline {
                 sh 'npm install'
             }
         }
+
         stage('Deploy Dev') { 
             when {
                 expression { params.Environment == 'dev' }
             }
             steps {
                 script {
-                    echo 'Building for development environment...'
-                    sh 'ng build'
+                   if (params.Environment == 'dev') {
+                        echo 'Starting Angular development server on localhost:4200...'
+                        sh 'ng serve --host 0.0.0.0 --port 4200'
+                    }
                 }
             }
         }
-        stage ('Deploy Stage') {
+
+        stage('Build Stage') {
+            steps {
+                script {
+                    def branchToDeploy
+                    if (params.Environment == 'stage') {
+                        // For stage environment, default to 'master' if Branch is blank
+                        branchToDeploy = params.Branch ?: 'master'
+                        echo "Deploying branch: ${branchToDeploy}"
+                    }
+                }
+            }
+        }
+
+        stage('Deploy Stage') {
             when {
                 expression { params.Environment == 'stage' }
             }
             steps {
                 script {
-                    echo 'Building for staging (production) environment...'
-                    sh 'ng build --configuration=production'
-                }
-            }
-        }
-        stage('Serve Application') { 
-            steps {
-                script {
-                    if (params.Environment == 'dev') {
+                    if (params.Environment == 'stage') {
                         echo 'Starting Angular development server on localhost:4200...'
                         sh 'ng serve --host 0.0.0.0 --port 4200'
-                    } else if (params.Environment == 'stage') {
-                        echo 'Serving production build on localhost (example deployment step)...'
-                        // Replace the below line with your actual deployment script for production
-                        sh 'echo "Production build deployed to server"'
                     }
                 }
             }
-          }
         }
     }
-
+}
