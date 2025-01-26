@@ -9,5 +9,5 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'Basic-Angular-Project-Practice';
+  title = 'Basic-Angular-Project-Practice-Stage';
 }
