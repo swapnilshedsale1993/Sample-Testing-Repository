@@ -1,14 +1,11 @@
 String devBranch = "develop"
-String stageBranch = "mdm-master"
+String stageBranch = "master"
 
 String serviceDevProfile = "development"
 String serviceStageProfile = "staging"
 
 pipeline {
     agent any
-    // agent {
-    //     label 'JENKINS-SLAVE'
-    // }
 
     parameters {
         choice(name: 'Environment', choices: 'DEV\nSTAGE', description: 'Environment to deploy')
@@ -36,7 +33,7 @@ pipeline {
                     git branch: "${devBranch}", credentialsId: '1f18a8ef-8d97-4349-a7d3-20d603faaa22', 
                     url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git'
                     nodejs(nodeJSInstallationName: 'node22.13.0') {
-                        sh "/var/jenkins_home/workspace/UI-Sample-Parameter/Deployment/JenkinsDevStage.sh ${serviceDevProfile}"
+                        sh "/var/jenkins_home/workspace/Sample-Testing-Repository/UI-Sample-Parameter/Deployment/JenkinsDevStage.sh ${serviceDevProfile}"
                     }
                 }
             }
@@ -71,7 +68,7 @@ pipeline {
                     git branch: "${stageBranch}", credentialsId: '1f18a8ef-8d97-4349-a7d3-20d603faaa22', 
                    url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git'
                     nodejs(nodeJSInstallationName: 'node22.13.0') {
-                        sh "/var/jenkins_home/workspace/UI-Sample-Parameter/Deployment/JenkinsDevStage.sh ${serviceDevProfile}"
+                        sh "/var/jenkins_home/workspace/Sample-Testing-Repository/UI-Sample-Parameter/Deployment/JenkinsDevStage.sh ${serviceDevProfile}"
                     }
                 }
             }
