@@ -15,8 +15,8 @@ pipeline {
     stages {
         stage('Install Angular CLI and Dependencies') {
             steps {
-                sh 'npm install -g @angular/cli'
-                sh 'npm install'
+                sh '/home/suyog/.nvm/versions/node/v22.13.1/bin/node install -g @angular/cli'
+                sh '/home/suyog/.nvm/versions/node/v22.13.1/bin/node install'
             }
         }
         stage('Build Dev') {
