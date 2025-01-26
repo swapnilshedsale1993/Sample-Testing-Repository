@@ -1,94 +1,70 @@
-String dev = "develop"
-String stage = "master"
-
-
-
 pipeline {
     agent any
-  tools {
-        nodejs 'Node 22'  // Reference the Node.js version configured in Jenkins Global Tool Configuration
-       }
-       parameters {
+    tools {
+        nodejs 'Node 22'  // Node.js version configured in Jenkins Global Tool Configuration
+    }
+    parameters {
         choice(
-        name: 'Environment',
+            name: 'Environment',
             choices: ['DEV', 'STAGE'],
-            description: 'Select the environment to deploy (dev for develop, stage for master branch)'
+            description: 'Select the environment to deploy (DEV for develop, STAGE for master branch)'
         )
         string(
-            name: 'Branch', 
+            name: 'Branch',
             defaultValue: '',
-            description: 'Any specific Git branch to deploy?\nDefault branches: DEV (develop), STAGE (master)'
+            description: 'Specify a Git branch to deploy (default: DEV=develop, STAGE=master)'
         )
-       }
+    }
     stages {
-        stage('Build Dev'){
+        stage('Build') {
             when {
-                expression { 
-                   return params.Environment == 'DEV'
-                }
-            }
-            
-            steps {
-                script {
-                    echo "Builing for environment : ${params.Environment}"
-
-                   
-                    if(params.Branch != ""){
-                        dev = params.Branch
-                    }
-                    echo "Builing branch : ${dev}"
-
-                    git branch: "${dev}", credentialsId: '1f18a8ef-8d97-4349-a7d3-20d603faaa22', 
-                    url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git'
-                   
-                }
-            }
-        }
-        stage('Deploy Dev'){
-            when {
-                expression { 
-                   return params.Environment == 'DEV'
+                anyOf {
+                    expression { params.Environment == 'DEV' }
+                    expression { params.Environment == 'STAGE' }
                 }
             }
             steps {
                 script {
-                    echo "Deploying for environment : ${params.Environment}"
-                    sh 'ng serve --host 0.0.0.0 --port 4200'
+                    def branchToBuild = (params.Environment == 'DEV') ? 'develop' : 'master'
+                    if (params.Branch?.trim()) {
+                        branchToBuild = params.Branch
                     }
-                }
-            }
-        stage('Build Stage'){
-            when {
-                expression { 
-                   return params.Environment == 'STAGE'
-                }
-            }
-            steps {
-                script {
-                    echo "Builing for environment : ${params.Environment}"
-                   
-                    if(params.Branch != ""){
-                        stage = params.Branch
-                    }
-                    echo "Builing branch : ${stage}"
-                    git branch: "${stage}", credentialsId: '1f18a8ef-8d97-4349-a7d3-20d603faaa22', 
-                   url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git'
+                    echo "Building for environment: ${params.Environment}"
+                    echo "Using branch: ${branchToBuild}"
                     
+                    git branch: branchToBuild, 
+                        credentialsId: '1f18a8ef-8d97-4349-a7d3-20d603faaa22', 
+                        url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git'
                 }
             }
         }
-        stage('Deploy Stage'){
+        stage('Deploy Dev') {
             when {
-                expression { 
-                   return params.Environment == 'STAGE'
-                }
+                
+                    expression { params.Environment == 'DEV' }
+                   
+                
             }
             steps {
                 script {
-                    echo "Deploying for environment : ${params.Environment}"
+                    echo "Deploying for environment: ${params.Environment}"
                     sh 'ng serve --host 0.0.0.0 --port 4200'
-                    }
-                }
+                                }
+            }
+        }
+        stage('Deploy Stage') {
+            when {
+                
+                    expression { params.Environment == 'STAGE' }
+                   
+                
+            }
+            steps {
+                script {
+                    echo "Deploying for environment: ${params.Environment}"
+                    sh 'ng serve --host 0.0.0.0 --port 4200'
+                                }
             }
         }
     }
+}
