@@ -1,14 +1,13 @@
-String devBranch = "develop"
-String stageBranch = "master"
+String dev = "develop"
+String stage = "master"
 
-String serviceDevProfile = "development"
-String serviceStageProfile = "staging"
+
 
 pipeline {
     agent any
-//   tools {
-//         nodejs 'Node 22'  // Reference the Node.js version configured in Jenkins Global Tool Configuration
-//        }
+  tools {
+        nodejs 'Node 22'  // Reference the Node.js version configured in Jenkins Global Tool Configuration
+       }
        parameters {
         choice(
         name: 'Environment',
@@ -35,11 +34,11 @@ pipeline {
 
                    
                     if(params.Branch != ""){
-                        devBranch = params.Branch
+                        dev = params.Branch
                     }
-                    echo "Builing branch : ${devBranch}"
+                    echo "Builing branch : ${dev}"
 
-                    git branch: "${devBranch}", credentialsId: '1f18a8ef-8d97-4349-a7d3-20d603faaa22', 
+                    git branch: "${dev}", credentialsId: '1f18a8ef-8d97-4349-a7d3-20d603faaa22', 
                     url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git'
                    
                 }
@@ -69,10 +68,10 @@ pipeline {
                     echo "Builing for environment : ${params.Environment}"
                    
                     if(params.Branch != ""){
-                        stageBranch = params.Branch
+                        stage = params.Branch
                     }
-                    echo "Builing branch : ${stageBranch}"
-                    git branch: "${stageBranch}", credentialsId: '1f18a8ef-8d97-4349-a7d3-20d603faaa22', 
+                    echo "Builing branch : ${stage}"
+                    git branch: "${stage}", credentialsId: '1f18a8ef-8d97-4349-a7d3-20d603faaa22', 
                    url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git'
                     
                 }
