@@ -48,7 +48,7 @@ pipeline {
             steps {
                 script {
                     echo "Deploying for environment: ${params.Environment}"
-                    sh 'ng serve --host 0.0.0.0 --port 4200'
+                    sh 'nohup ng serve --host 0.0.0.0 --port 4200 &'
                                 }
             }
         }
@@ -62,7 +62,7 @@ pipeline {
             steps {
                 script {
                     echo "Deploying for environment: ${params.Environment}"
-                    sh 'ng serve --host 0.0.0.0 --port 4200'
+                    sh 'nohup ng serve --host 0.0.0.0 --port 4200 &'
                                 }
             }
         }
