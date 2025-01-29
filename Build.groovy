@@ -25,9 +25,8 @@ pipeline {
                     // Start the Angular development server (this will bind to localhost:4200)
                    // echo 'Starting Angular development server on localhost:4200...'
                     sh 'ng serve --port 4200 & disown'
-                }
+                    }
                 }
             }
         }
     }
-}
