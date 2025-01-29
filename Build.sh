@@ -5,4 +5,4 @@ which node
 node --version
 
 npm install
-npm run ng build -- --configuration --project Sample-Repository-Testing
+npm run ng build -- --configuration --project Sample-Project
