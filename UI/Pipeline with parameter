@@ -30,9 +30,9 @@ pipeline {
                     echo "Building for environment: ${params.Environment}"
                     echo "Using branch: ${branchToBuild}"
                     
-                   // git branch: branchToBuild, 
-                        credentialsId: 'b3b4a556-7e30-43b2-8881-532c37d01a29', 
-                        url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git'
+                    git branch: branchToBuild, 
+                        credentialsId: 'b3b4a556-7e30-43b2-8881-532c37d01a29',
+                         url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git'
                         sh "git checkout ${branchToBuild}"
                 }
                }
