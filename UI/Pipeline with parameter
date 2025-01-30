@@ -31,7 +31,7 @@ pipeline {
                     echo "Using branch: ${branchToBuild}"
                     
                    // git branch: branchToBuild, 
-                        credentialsId: '1f18a8ef-8d97-4349-a7d3-20d603faaa22', 
+                        credentialsId: 'b3b4a556-7e30-43b2-8881-532c37d01a29', 
                         url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git'
                         sh "git checkout ${branchToBuild}"
                 }
