@@ -4,9 +4,11 @@ pipeline {
     stages {
         stage('Clone repo') {
             steps {
+                dir('Sample-Testing-Repository') {
                 git url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git',
                 credentialsId: 'b3b4a556-7e30-43b2-8881-532c37d01a29'
             }
+        }
         }
         stage('Install Dependencies') {
             steps {
