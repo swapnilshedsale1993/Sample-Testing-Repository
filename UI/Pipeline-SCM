@@ -1,0 +1,43 @@
+pipeline {
+    agent any 
+
+    stages {
+        stage('Clone repo') {
+            steps {
+                git url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git',
+                credentialsId: 'b3b4a556-7e30-43b2-8881-532c37d01a29'
+            }
+        }
+        stage('Install Dependencies') {
+            steps {
+                dir('Sample-Testing-Repository') {  // Use repo directory
+                    sh 'npm install @angular/cli'  // No -g needed
+                    sh 'npm install'
+                }
+            }    
+        }
+        stage('Build Angular Project') {
+            steps {
+                dir('Sample-Testing-Repository') {
+                    sh 'npm run build'
+                }
+            }
+        }
+        stage('Serve on localhost:4200') { 
+            steps {
+                dir('Sample-Testing-Repository') {
+                    script {
+                        echo 'Starting Angular development server on localhost:4200...'
+                        sh 'pm2 delete all || true' // Ensure no previous PM2 process is running
+                        sh 'pm2 start ng --name "angular-app" -- serve --host 0.0.0.0 --port 4200'
+                        sh 'sleep 5'
+                        sh 'pm2 list all'
+                        // sh 'nohup npx ng serve --host 0.0.0.0 --disable-host-check > ng.log 2>&1 &'
+                        // sh 'sleep 5'  // Allow some time for the server to start
+                        // sh 'tail -n 20 ng.log'  // Check the last 20 lines of the log
+                    }
+                }    
+            }
+        }
+    }
+}
