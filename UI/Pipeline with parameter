@@ -1,0 +1,84 @@
+pipeline {
+    agent any
+    parameters {
+        choice(
+            name: 'Environment',
+            choices: ['DEV', 'STAGE'],
+            description: 'Select the environment to deploy (DEV for develop, STAGE for master branch)'
+        )
+        string(
+            name: 'Branch',
+            defaultValue: '',
+            description: 'Specify a Git branch to deploy (default: DEV=develop, STAGE=master)'
+        )
+    }
+    stages {
+        stage('Build') {
+            when {
+                anyOf {
+                    expression { params.Environment == 'DEV' }
+                    expression { params.Environment == 'STAGE' }
+                }
+            }
+            steps {
+                 dir('Sample-Testing-Repository') {
+                script {
+                    def branchToBuild = (params.Environment == 'DEV') ? 'develop' : 'master'
+                    if (params.Branch?.trim()) {
+                        branchToBuild = params.Branch
+                    }
+                    echo "Building for environment: ${params.Environment}"
+                    echo "Using branch: ${branchToBuild}"
+                    
+                   // git branch: branchToBuild, 
+                        credentialsId: '1f18a8ef-8d97-4349-a7d3-20d603faaa22', 
+                        url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git'
+                        sh "git checkout ${branchToBuild}"
+                }
+               }
+            }
+        }
+        stage('Deploy Dev') {
+            when {
+                
+                    expression { params.Environment == 'DEV' }
+                   
+                
+            }
+            steps {
+                dir('Sample-Testing-Repository') {
+                    script {
+                        
+                        echo 'Starting Angular development server on localhost:4200...'
+                        sh 'pm2 delete all || true' // Ensure no previous PM2 process is running
+                        sh 'pm2 start ng --name "angular-app" -- serve --host 0.0.0.0 --port 4200'
+                        sh 'sleep 5'
+                        sh 'pm2 list all'
+                    }
+                }    
+           }    
+        }
+        stage('Deploy Stage') {
+            when {
+                
+                    expression { params.Environment == 'STAGE' }
+                   
+                
+            }
+            steps {
+                dir('Sample-Testing-Repository') {
+                    script {
+                        echo 'Starting Angular development server on localhost:4200...'
+                        sh 'pm2 delete all || true' // Ensure no previous PM2 process is running
+                        sh 'pm2 start ng --name "angular-app" -- serve --host 0.0.0.0 --port 4200'
+                        sh 'sleep 5'
+                        sh 'pm2 list all'
+                        // sh 'nohup npx ng serve --host 0.0.0.0 --disable-host-check > ng.log 2>&1 &'
+                        // sh 'sleep 5'  // Allow some time for the server to start
+                        // sh 'tail -n 20 ng.log'  // Check the last 20 lines of the log
+                    }
+               }    
+           }
+       }  
+    }
+}
