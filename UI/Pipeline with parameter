@@ -31,7 +31,7 @@ pipeline {
                     echo "Using branch: ${branchToBuild}"
                     
                     git branch: branchToBuild, 
-                        credentialsId: 'b3b4a556-7e30-43b2-8881-532c37d01a29',
+                        credentialsId: 'github',
                          url: 'https://github.com/suyog-patil1996/Sample-Testing-Repository.git'
                         sh "git checkout ${branchToBuild}"
                 }
@@ -50,9 +50,9 @@ pipeline {
                     script {
                         sh 'npm install @angular/cli'  // No -g needed
                         sh 'npm install'
-                        echo 'Starting Angular development server on localhost:4200...'
+                        echo 'Starting Angular development server on localhost:4201...'
                         sh 'pm2 delete all || true' // Ensure no previous PM2 process is running
-                        sh 'pm2 start ng --name "angular-app" -- serve --host 0.0.0.0 --port 4200'
+                        sh 'pm2 start ng --name "angular-app" -- serve --host 0.0.0.0 --port 4201'
                         sh 'sleep 5'
                         sh 'pm2 list all'
                     }
@@ -69,14 +69,12 @@ pipeline {
             steps {
                 dir('Sample-Testing-Repository') {
                     script {
-                        echo 'Starting Angular development server on localhost:4200...'
+                        echo 'Starting Angular development server on localhost:4201...'
                         sh 'pm2 delete all || true' // Ensure no previous PM2 process is running
-                        sh 'pm2 start ng --name "angular-app" -- serve --host 0.0.0.0 --port 4200'
+                        sh 'pm2 start ng --name "angular-app" -- serve --host 0.0.0.0 --port 4201'
                         sh 'sleep 5'
                         sh 'pm2 list all'
-                        // sh 'nohup npx ng serve --host 0.0.0.0 --disable-host-check > ng.log 2>&1 &'
-                        // sh 'sleep 5'  // Allow some time for the server to start
-                        // sh 'tail -n 20 ng.log'  // Check the last 20 lines of the log
+                       
                     }
                }    
            }
